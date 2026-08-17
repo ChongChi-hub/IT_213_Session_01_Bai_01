@@ -1,19 +1,22 @@
 # Bài 1: Phân tích & Lựa chọn — Cấu hình đa môi trường (Profiles)
 
-## Đáp Án:
-**Phương án tối ưu nhất là: Phương án B.**
+**Sinh viên thực hiện:** Đào Trọng Trí (Mã SV: PTIT062)
+
+## Đáp Án Của Em:
+Theo em, **phương án tối ưu nhất là: Phương án B.**
 
 ---
 
 ## 1. Phân Tích Phương Án Tối Ưu (Phương Án B)
-Phương án B là cách giải quyết chuẩn xác và tối ưu nhất vì những lý do sau:
+Em chọn Phương án B vì đây là cách giải quyết chuẩn xác và tối ưu nhất dựa trên các lý do sau:
 
 - **Sử Dụng Đúng Cơ Chế Của Spring Profiles:** Phương án B tách biệt rõ ràng các file cấu hình cho từng môi trường cụ thể (`application-local.properties` cho local và `application-cloud.properties` cho cloud/production). Nhờ cơ chế nhận diện tự động của Spring, khi `spring.profiles.active=local` được khai báo ở file `application.properties` gốc, Spring Boot sẽ chỉ nạp thêm file `application-local.properties` và bỏ qua `application-cloud.properties`.
 - **Tính Đóng Gói Và Dễ Bảo Trì:** Các tham số của Ollama và OpenRouter/Gemini không bị lẫn lộn vào nhau. Khi cần thay đổi cấu hình API, cấu hình model ở môi trường Production, lập trình viên sẽ không sợ vô tình chạm vào hay làm hỏng cấu hình của môi trường Local. Điều này đáp ứng hoàn hảo tiêu chí "không cần sửa đổi bất kỳ dòng mã nguồn Java nào" mà chỉ cần thay đổi biến môi trường.
 
 ---
 
-## 2. Hạn Chế Và Lỗi Của Các Phương Án Còn Lại
+## 2. Phân Tích Hạn Chế Và Lỗi Của Các Phương Án Còn Lại
+Theo em tìm hiểu, các phương án khác mắc phải các vấn đề sau:
 
 ### Phương Án A (Gộp Chung Cấu Hình)
 - **Lỗi Xung Đột (Conflict) Bean ChatModel:** Việc khai báo song song cấu hình của cả Ollama (`spring.ai.ollama...`) và OpenAI (`spring.ai.openai...`) trong cùng một tệp `application.properties` sẽ khiến cơ chế Auto-Configuration của Spring AI đồng thời tạo ra hai Beans: `OllamaChatModel` và `OpenAiChatModel`.
